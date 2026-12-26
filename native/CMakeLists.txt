@@ -1,0 +1,10 @@
+cmake_minimum_required(VERSION 3.22)
+project(vestra_js C)
+set(CMAKE_C_STANDARD 11)
+add_library(vestra_js SHARED bridge.c quickjs/dtoa.c quickjs/libregexp.c quickjs/libunicode.c quickjs/quickjs.c)
+target_include_directories(vestra_js PRIVATE quickjs)
+target_compile_definitions(vestra_js PRIVATE _GNU_SOURCE)
+# NDEBUG: an extension that runs out of memory must not abort the whole app at teardown.
+target_compile_options(vestra_js PRIVATE -O2 -DNDEBUG -fvisibility=hidden -Wno-everything)
+target_link_options(vestra_js PRIVATE "-Wl,-z,max-page-size=16384")
+target_link_libraries(vestra_js m)
