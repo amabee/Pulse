@@ -1,30 +1,48 @@
 # Vestra Pulse
 
-The separate mobile-client repository for Vestra.
+Vestra for Android phones, built with Flutter and Riverpod. The computer app lives in [Vestra](https://github.com/amabee/Vestra).
 
-**Planning scaffold only.** There is no implemented Expo/React Native app, application entry point, mobile build or deployed mobile API yet. The original two-file scaffold and its history were extracted from `apps/pulse` in [Vestra](https://github.com/amabee/Vestra). This repository does not require a sibling checkout or `workspace:*` dependencies.
+Pulse is in early development. There is no download yet.
 
-## Repository layout
+## What works
 
-- [Vestra](https://github.com/amabee/Vestra): Nova desktop app, its backend/runtime, shared SDK and existing documentation.
-- [Pulse](https://github.com/amabee/Pulse): future mobile-client implementation.
-- [Foundry](https://github.com/amabee/Foundry): native extension sources and registry.
+- Home with your next episode, what is out today, and popular shows from AniList
+- Search, title pages and episode lists
+- Watching through sources you add from the [Foundry](https://github.com/amabee/Foundry) list
+- Progress, resume, next episode, and Watching, Planned and Done lists
+- Dark and light themes
 
-The Astra project is outside this extraction and remains unchanged.
+Manga, downloads, AniList sign-in, plugins and linking to the computer app are not built yet.
 
-## Next implementation work
+## Run it
 
-1. Establish the mobile API and authentication contract. The old Atlas route suggestions in the historical scaffold are not an existing mobile backend.
-2. Create the Expo/React Native application and mobile-native UI.
-3. Add explicitly versioned shared contracts or API clients as needed, keeping this repository independently installable.
-4. Add real type checks, device/emulator tests and mobile build CI once application code exists.
+You need Flutter 3.44 or newer, and the Android SDK with its NDK and CMake.
 
-Provider credentials must stay on the backend; do not embed service secrets in a mobile bundle. The desktop DOM component library is not a React Native UI library.
+```
+flutter pub get
+flutter run --release
+```
 
-Planned areas: home rows, search, watchlist, continue watching, playback and offline metadata caching. These are goals, not implemented features.
+## Test it
 
-## Local setup
+```
+flutter test
+flutter test integration_test/app_test.dart -d <phone>
+```
 
-The repository uses pnpm 11.9.0 and Node 22 or newer. `pnpm install --frozen-lockfile` validates its standalone package setup; there is currently no app to start or build. Application scripts will be added with the implementation, rather than reporting successful placeholder builds.
+The phone test plays a free Blender Foundation film. It installs a test build and removes the app afterwards, including anything saved in it.
 
-MIT; see [LICENSE](LICENSE). Never commit account tokens, signing keys, generated app bundles or device credentials.
+## Where things are
+
+| Folder | What it holds |
+|---|---|
+| `lib/features` | Screens |
+| `lib/data` | AniList, and lists and progress saved on the phone |
+| `lib/sources` | Running sources safely, their network rules, and matching titles |
+| `native` | The QuickJS engine that sources run in |
+| `design` | The design rules |
+
+Each source runs in its own engine with limits on time and memory. It can reach only the sites shown when you add it.
+
+MIT; see [LICENSE](LICENSE). QuickJS-ng and Mona Sans keep their own licenses, in `native/quickjs/LICENSE` and `assets/fonts/OFL.txt`.
+Never commit account tokens or signing keys.
